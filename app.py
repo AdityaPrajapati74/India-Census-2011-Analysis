@@ -48,13 +48,13 @@ with tab1:
                                             mapbox_style="carto-positron", width=1500, height=700)
                     st.plotly_chart(fig, use_container_width=True, theme=None)
                 else:
-                    fig = px.scatter_mapbox(state_df, lat="Latitude", lon="Longitude", size=primary, color=secondary,
+                    fig = px.scatter_map(state_df, lat="Latitude", lon="Longitude", size=primary, color=secondary,
                                             color_continuous_scale="Plasma", hover_name='District name', size_max=30, zoom=3,
-                                            mapbox_style="carto-positron", width=1500, height=700 )
+                                            map_style="carto-positron", width=1500, height=700 )
                     fig.update_layout(
-                        mapbox_style="carto-positron",
-                        mapbox_zoom=zoom_level,
-                        mapbox_center={"lat": center_lat, "lon": center_lon},
+                        map_style="carto-positron",
+                        map_zoom=zoom_level,
+                        map_center={"lat": center_lat, "lon": center_lon},
                         margin={"r": 0, "t": 0, "l": 0, "b": 0}
                     )
                     st.plotly_chart(fig, use_container_width=True, theme=None)
