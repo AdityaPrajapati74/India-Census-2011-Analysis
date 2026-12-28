@@ -43,10 +43,10 @@ with tab1:
 
             if plot:
                 if sel_state == "Overall India":
-                    fig = px.scatter_mapbox(df, lat="Latitude", lon="Longitude", size=primary, color=secondary,
+                    fig = px.scatter_map(df, lat="Latitude", lon="Longitude", size=primary, color=secondary,
                                             color_continuous_scale="Plasma", hover_name='District name', size_max=30, zoom=3,
-                                            mapbox_style="carto-positron", width=1500, height=700)
-                    st.plotly_chart(fig, use_container_width=True, theme=None)
+                                            map_style="carto-positron", width=1500, height=700)
+                    st.plotly_chart(fig, width=True, theme=None)
                 else:
                     fig = px.scatter_map(state_df, lat="Latitude", lon="Longitude", size=primary, color=secondary,
                                             color_continuous_scale="Plasma", hover_name='District name', size_max=30, zoom=3,
@@ -57,7 +57,7 @@ with tab1:
                         map_center={"lat": center_lat, "lon": center_lon},
                         margin={"r": 0, "t": 0, "l": 0, "b": 0}
                     )
-                    st.plotly_chart(fig, use_container_width=True, theme=None)
+                    st.plotly_chart(fig,width=True, theme=None)
 
 # Analysis
 with tab2:
